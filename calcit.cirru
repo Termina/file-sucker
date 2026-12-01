@@ -252,7 +252,10 @@
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi :state)
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
-            if (nil? build-errors)
+            if
+              match (try-decode-map-as build-errors Nil)
+                (:ok _) true
+                (:err _) false
               do (remove-watch! *reel :changes) (clear-cache!)
                 add-watch! *reel :changes $ fn (reel prev) (render-app!)
                 reset! *reel $ typed/refresh updater @*reel schema/store
@@ -471,7 +474,9 @@
                 version $ .-version pkg
                 npm-version $ let
                     version $ js-await $ latest-version (.-name pkg)
-                  if (string? version) version $ raise "|Registry version must be a String"
+                  match (try-decode-map-as version String)
+                    (:ok text) text
+                    (:err _) (raise "|Registry version must be a String")
               if (= npm-version version) (println "|Running latest version" version)
                 println $ yellow-text $ str "|New version " npm-version "| available, current one is " version "| . Please upgrade!" "|\n\nyarn global add file-sucker\n"
             , &unit
@@ -620,7 +625,9 @@
                             <>
                               let
                                   size-text $ prettysize file.:size
-                                if (string? size-text) size-text $ raise "|File size formatter must return a String"
+                                match (try-decode-map-as size-text String)
+                                  (:ok text) text
+                                  (:err _) (raise "|File size formatter must return a String")
                               {} (:font-family ui/font-fancy)
                                 :color $ hsl 0 0 70
                                 :font-size |12px
