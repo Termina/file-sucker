@@ -24,16 +24,16 @@ Environment variable:
 * `HOST`, listening address (default `0.0.0.0`; use `127.0.0.1` for isolated tests)
 * `NO_VERSION_CHECK=1`, skip version checking (`false` or unset checks once)
 
-### Calcit 0.53.0 源码迁移
+### Calcit 0.58.2 源码迁移
 
-源码构建需成套使用正式 CLI / `@calcit/procs` **0.53.0**，重新安装依赖并生成浏览器、Node 两个入口。
-文件选择使用 `RespoEvent`，数组遍历和 FormData 写入标明实际宿主参数与返回类型。
-采用正式 Skir 0.0.49、JS FFI 0.2.31、Respo 0.20.5、UI 0.16.11、Reel 0.11.16 和 Markdown 0.9.14，传递 Router 0.12.23。
+源码构建需成套使用正式 CLI / `@calcit/procs` **0.58.2**，重新安装依赖并生成浏览器、Node 两个入口。
+此前迁移中，文件选择使用 `RespoEvent`，数组遍历和 FormData 写入标明实际宿主参数与返回类型。
+采用正式 Skir 0.0.50、JS FFI 0.2.34、Respo 0.20.7、UI 0.16.12、Reel 0.11.18 和 Markdown 0.9.15，传递 Router 0.12.24。
 依赖按正式版本解析并执行 Caps strict。本轮源码候选沿用 npm 版本 0.1.14。
 
 上传与日志派发使用具名应用 Op，Reel 控制使用独立回调，状态路径按 CoordKey union 校验，控件树的列表、映射和标量使用递归 StateValue union。文件索引行的名称和元素由 FileIndexItem union 表达。空文件列表提示和开发工具子节点使用显式 Option。
 上传、同名覆盖、4 GiB限制、下载路径、HOST/PORT默认值、禁用的旧状态恢复与 `hud!` 保持。
-浏览器与服务器分别运行完整 strict、公开定义、动态方法与弃用调用检查。两份旧质量预算已由类型覆盖和弱类型检查接替。仅列出的三处宿主边界可保留各一项动态签名，unsafe 上限为 0。
+浏览器与服务器分别运行完整 strict、公开定义、动态方法与弃用调用检查。两份旧质量预算已由类型覆盖和弱类型检查接替。当前普通弱类型报告无命中，unsafe 上限为 0；宿主边界仍需运行时验收。
 静态页面和下载处理器返回 Tag。上传路由以 union 区分即时 HTTP 响应与延后回调，响应字段和回调参数均有明确类型。版本检查和服务端热重载返回 Unit。
 
 本地/npm网页保持相对资源；COS只承载公开Demo前端，不接收上传文件或部署Node后端。
@@ -42,7 +42,7 @@ Environment variable:
 
 ### 构建与验收
 
-使用 Node 24、Yarn 4.18.0、Caps 0.1.2 和 Calcit 0.53.0：
+使用 Node 24、Yarn 4.18.0、Caps 0.1.2 和 Calcit 0.58.2：
 
 ```bash
 caps --strict --ci
