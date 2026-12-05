@@ -24,9 +24,9 @@ Environment variable:
 * `HOST`, listening address (default `0.0.0.0`; use `127.0.0.1` for isolated tests)
 * `NO_VERSION_CHECK=1`, skip version checking (`false` or unset checks once)
 
-### Calcit 0.58.2 源码迁移
+### Calcit 0.60.1 源码迁移
 
-源码构建需成套使用正式 CLI / `@calcit/procs` **0.58.2**，重新安装依赖并生成浏览器、Node 两个入口。
+源码构建需成套使用正式 CLI / `@calcit/procs` **0.60.1**，重新安装依赖并生成浏览器、Node 两个入口。
 此前迁移中，文件选择使用 `RespoEvent`，数组遍历和 FormData 写入标明实际宿主参数与返回类型。
 采用正式 Skir 0.0.50、JS FFI 0.2.34、Respo 0.20.7、UI 0.16.12、Reel 0.11.18 和 Markdown 0.9.15，传递 Router 0.12.24。
 依赖按正式版本解析并执行 Caps strict。本轮源码候选沿用 npm 版本 0.1.14。
@@ -42,7 +42,7 @@ Environment variable:
 
 ### 构建与验收
 
-使用 Node 24、Yarn 4.18.0、Caps 0.1.2 和 Calcit 0.58.2：
+使用 Node 24、Yarn 4.18.0、Caps 0.1.2 和 Calcit 0.60.1：
 
 ```bash
 caps --strict --ci
