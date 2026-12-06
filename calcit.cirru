@@ -135,16 +135,16 @@
                   match
                     js-nullish->option $ .-files target
                     (:some raw) (js/Array.from raw)
-                    (:none) (js-array)
+                    (:none) (calcit.js/js-array)
                   , 'app.comp.container/FileArrayHost
-              set! (.-value target) |
+              calcit.js/set! (.-value target) |
               d! $ schema/Op :clear-logs
               files .for-each! $ fn (file i file-array)
                 if
                   > (.-size file) (* 4 1024 1024 1024)
                   d! $ schema/Op :log "|File larger than 4G, which is not supported."
                   let
-                      form $ js-cast (new js/FormData) 'app.comp.container/FormDataHost
+                      form $ js-cast (calcit.js/new js/FormData) 'app.comp.container/FormDataHost
                     form .append! |file file
                     d! $ schema/Op :log $ str "|sending " (.-name file)
                     let
@@ -220,7 +220,7 @@
           :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :state)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! ()
-            when config/dev? $ load-console-formatter!
+            when config/dev? $ calcit.js/load-console-formatter!
             render-app!
             add-watch! *reel :changes $ fn (r p) (render-app!)
             listen-devtools! |k $ fn (op) (on-control! op)
@@ -473,7 +473,7 @@
                 pkg $ read-package-info
                 version $ .-version pkg
                 npm-version $ let
-                    version $ js-await $ latest-version (.-name pkg)
+                    version $ calcit.js/js-await $ latest-version (.-name pkg)
                   match (try-decode-map-as version String)
                     (:ok text) text
                     (:err _) (raise "|Registry version must be a String")
@@ -486,7 +486,7 @@
           :code $ quote $ defn dirname ()
             let
                 url-module $ js-cast url app.server/UrlModuleHost
-              node/path-dirname $ url-module .file-url-to-path! $ new js/URL | js/import.meta.url
+              node/path-dirname $ url-module .file-url-to-path! $ calcit.js/new js/URL | js/import.meta.url
           :examples $ []
           :schema $ quote $ Fn (-> String) (:features :js-ffi)
         'first-uploaded-file $ %{} 'CodeEntry (:doc |)
@@ -525,10 +525,10 @@
               &doseq (name xs)
                 tasks .push! $ fs-promises/stat name
               let
-                  stats $ js-await $ js/Promise.all tasks
+                  stats $ calcit.js/js-await $ js/Promise.all tasks
                 map-indexed xs $ fn (idx name)
                   let
-                      stat $ js-cast (aget stats idx) app.server/FsStatHost
+                      stat $ js-cast (calcit.js/aget stats idx) app.server/FsStatHost
                     app.schema/FileInfo :name name :size (.-size stat) :created-time $ .-ctime-ms stat
           :examples $ []
           :schema $ quote $ Fn (List String)
@@ -543,7 +543,7 @@
                   , 'Number
                 host $ node/env-or |HOST |0.0.0.0
                 address-list $ js-cast
-                  if (= host |0.0.0.0) addresses $ js-array host
+                  if (= host |0.0.0.0) addresses $ calcit.js/js-array host
                   , 'app.server/AddressArrayHost
                 qrcode-client $ js-cast qrcode 'app.server/QrcodeHost
               skir/create-server! on-request! $ Some $ {} (:port port) (:host host)
@@ -569,12 +569,12 @@
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
         'make-task-array $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn make-task-array ()
-            js-cast (js-array) app.server/TaskArrayHost
+            js-cast (calcit.js/js-array) app.server/TaskArrayHost
           :examples $ []
           :schema $ quote $ Fn (-> TaskArrayHost) (:features :js-ffi)
         'on-download! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn on-download! (req res)
-            set! (.-url req)
+            calcit.js/set! (.-url req)
               &str:replace (.-url req) |/files/ |/
             println |url $ .-url req
             serve-files! req res
@@ -589,7 +589,7 @@
               :async
             let
                 filenames $ filter (read-file-names) is-file-path?
-                file-list $ js-await $ load-stats! filenames
+                file-list $ calcit.js/js-await $ load-stats! filenames
                 sorted-files $ sort file-list $ fn (a b) (&compare b.:created-time a.:created-time)
                 result $ make-string $ html ({})
                   head ({})
