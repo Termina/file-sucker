@@ -439,6 +439,12 @@
           :code $ quote $ defunion RouteResult HttpResponse Tag
           :examples $ []
           :schema $ quote UnionDef
+        'StatsArrayHost $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait StatsArrayHost
+            .at $ Fn app.server/StatsArrayHost Number $ -> app.server/FsStatHost
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
+          :schema $ quote Trait
         'TaskArrayHost $ %{} 'CodeEntry (:doc |)
           :code $ quote $ deftrait TaskArrayHost
             .push! $ Fn app.server/TaskArrayHost JsObject $ -> Number
@@ -525,10 +531,12 @@
               &doseq (name xs)
                 tasks .push! $ fs-promises/stat name
               let
-                  stats $ calcit.js/js-await $ js/Promise.all tasks
+                  stats $ js-cast
+                    calcit.js/js-await $ js/Promise.all tasks
+                    , app.server/StatsArrayHost
                 map-indexed xs $ fn (idx name)
                   let
-                      stat $ js-cast (calcit.js/aget stats idx) app.server/FsStatHost
+                      stat $ .at stats idx
                     app.schema/FileInfo :name name :size (.-size stat) :created-time $ .-ctime-ms stat
           :examples $ []
           :schema $ quote $ Fn (List String)
