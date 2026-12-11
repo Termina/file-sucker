@@ -5,5 +5,5 @@
     |Respo/respo-markdown.calcit |0.9.15
     |Respo/respo-ui.calcit |0.16.12
     |Respo/respo.calcit |0.20.7
-    |calcit-lang/skir |0.0.50
+    |calcit-lang/skir |0.0.53
     |calcit-lang/js-ffi |0.2.34
