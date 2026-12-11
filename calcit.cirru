@@ -580,6 +580,15 @@
             js-cast (calcit.js/js-array) app.server/TaskArrayHost
           :examples $ []
           :schema $ quote $ Fn (-> TaskArrayHost) (:features :js-ffi)
+        'new-upload-form $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn new-upload-form (size-limit)
+            formidable $ js-object (:maxFieldsSize size-limit) (:maxFileSize size-limit) (:maxTotalFileSize size-limit) (:maxFiles 1)
+          :examples $ []
+          :ffi $ {} (:backend :js) (:target :node)
+            :js $ {}
+              :inline "|(sizeLimit) => formidable.default({ maxFieldsSize: sizeLimit, maxFileSize: sizeLimit, maxTotalFileSize: sizeLimit, maxFiles: 1 })"
+              :modules $ {} $ :formidable |formidable
+          :schema $ quote $ Fn Number (-> JsObject) (:features :js-ffi)
         'on-download! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn on-download! (req res)
             calcit.js/set! (.-url req)
@@ -701,9 +710,7 @@
                   :features :js-ffi
                 let
                     size-limit $ * 4 1024 1024 1024
-                    form $ js-cast
-                      formidable $ js-object (:maxFieldsSize size-limit) (:maxFileSize size-limit) (:maxTotalFileSize size-limit) (:maxFiles 1)
-                      , 'app.server/IncomingFormHost
+                    form $ js-cast (new-upload-form size-limit) 'app.server/IncomingFormHost
                   println "|New request of file transferring..."
                   form .parse! req $ fn (error fields files)
                     if (js-nullish? error)
