@@ -54,7 +54,7 @@
               Fn JsObject $ -> Unit
               -> app.comp.container/PromiseHost
             .catch! $ Fn app.comp.container/PromiseHost
-              Fn Dynamic $ -> Unit
+              Fn JsObject $ -> Unit
               -> app.comp.container/PromiseHost
           :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
@@ -149,21 +149,23 @@
                     d! $ schema/Op :log $ str "|sending " (.-name file)
                     let
                         promise $ js-cast
-                          axios $ js-object
-                            :url $ str (.-protocol location) |// (.-host location) |/upload
-                            :data form
-                            :method |post
-                            :onUploadProgress $ fn (ratio)
-                              let
-                                  progress $ js-cast ratio 'app.comp.container/UploadProgressHost
-                                d! $ schema/Op :log $ match
-                                  js-nullish->option $ .-total progress
-                                  (:some total)
-                                    if (> total 0)
-                                      str "|Uploading " $ format-percent (.-loaded progress) total
+                            js-cast axios $ Fn JsObject $ -> JsObject
+                            js-object
+                              :url $ str (.-protocol location) |// (.-host location) |/upload
+                              :data form
+                              :method |post
+                              :onUploadProgress $ fn (ratio)
+                                hint-fn $ Fn JsObject (-> Unit) (:features :io :js-ffi)
+                                let
+                                    progress $ js-cast ratio 'app.comp.container/UploadProgressHost
+                                  d! $ schema/Op :log $ match
+                                    js-nullish->option $ .-total progress
+                                    (:some total)
+                                      if (> total 0)
+                                        str "|Uploading " $ format-percent (.-loaded progress) total
+                                        str "|Uploading " (.-loaded progress) "| bytes"
+                                    (:none)
                                       str "|Uploading " (.-loaded progress) "| bytes"
-                                  (:none)
-                                    str "|Uploading " (.-loaded progress) "| bytes"
                           , 'app.comp.container/PromiseHost
                       let
                           handled $ promise .then! $ fn (response)
@@ -259,8 +261,10 @@
               do (remove-watch! *reel :changes) (clear-cache!)
                 add-watch! *reel :changes $ fn (reel prev) (render-app!)
                 reset! *reel $ typed/refresh updater @*reel schema/store
-                hud! |ok~ |Ok
-              hud! |error build-errors
+                (js-cast hud! (Fn String String (-> Unit)))
+                  , |ok~ |Ok
+              (js-cast hud! (Fn String JsObject (-> Unit)))
+                , |error build-errors
             , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
@@ -479,7 +483,9 @@
                 pkg $ read-package-info
                 version $ .-version pkg
                 npm-version $ let
-                    version $ calcit.js/js-await $ latest-version (.-name pkg)
+                    version $ calcit.js/js-await $
+                      js-cast latest-version $ Fn String $ -> JsObject
+                      .-name pkg
                   match (try-decode-map-as version String)
                     (:ok text) text
                     (:err _) (raise "|Registry version must be a String")
@@ -509,7 +515,10 @@
         'format-created-time $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn format-created-time (timestamp)
             let
-                value $ js-cast (dayjs timestamp) app.server/DayjsHost
+                value $ js-cast
+                    js-cast dayjs $ Fn Number $ -> JsObject
+                    , timestamp
+                  , app.server/DayjsHost
               value .format! "|MM-DD HH:mm"
           :examples $ []
           :schema $ quote $ Fn Number (-> String) (:features :js-ffi)
@@ -640,11 +649,8 @@
                               :style $ {} (:text-decoration |none) (:font-family ui/font-fancy) (:font-size |16px) (:max-width |50vw) (:overflow |hidden) (:text-overflow |ellipsis)
                             space-x 16
                             <>
-                              let
-                                  size-text $ prettysize file.:size
-                                match (try-decode-map-as size-text String)
-                                  (:ok text) text
-                                  (:err _) (raise "|File size formatter must return a String")
+                                js-cast prettysize $ Fn Number $ -> String
+                                , file.:size
                               {} (:font-family ui/font-fancy)
                                 :color $ hsl 0 0 70
                                 :font-size |12px
