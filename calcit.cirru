@@ -155,7 +155,7 @@
                               :data form
                               :method |post
                               :onUploadProgress $ fn (ratio)
-                                hint-fn $ Fn JsObject (-> Unit) (:features :io :js-ffi)
+                                fn-type $ Fn JsObject (-> Unit) (:features :io :js-ffi)
                                 let
                                     progress $ js-cast ratio 'app.comp.container/UploadProgressHost
                                   d! $ schema/Op :log $ match
@@ -217,14 +217,13 @@
           :code $ quote $ defn dispatch! (op)
             reset! *reel $ typed/record-op updater @*reel op (generate-id!)
               :timestamp $ shared/date-now-snapshot
-            , &unit
+            render-app!
           :examples $ []
           :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :state)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! ()
             when config/dev? $ calcit.js/load-console-formatter!
             render-app!
-            add-watch! *reel :changes $ fn (r p) (render-app!)
             listen-devtools! |k $ fn (op) (on-control! op)
             browser/set-before-unload! $ fn (e) (persist-storage!)
             browser/set-interval!
@@ -242,7 +241,7 @@
         'on-control! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn on-control! (control)
             reset! *reel $ typed/apply-control updater @*reel control
-            , &unit
+            render-app!
           :examples $ []
           :schema $ quote $ Fn typed/Control (-> Unit) (:features :io :state)
         'persist-storage! $ %{} 'CodeEntry (:doc |)
@@ -254,13 +253,10 @@
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi :state)
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
-            if
-              match (try-decode-map-as build-errors Nil)
-                (:ok _) true
-                (:err _) false
-              do (remove-watch! *reel :changes) (clear-cache!)
-                add-watch! *reel :changes $ fn (reel prev) (render-app!)
+            if (js-nullish? build-errors)
+              do (clear-cache!)
                 reset! *reel $ typed/refresh updater @*reel schema/store
+                render-app!
                 (js-cast hud! (Fn String String (-> Unit)))
                   , |ok~ |Ok
               (js-cast hud! (Fn String JsObject (-> Unit)))
@@ -329,8 +325,26 @@
                   , |fixture 2
               assert= ([] "|上传完成") (:logs logged)
               assert= ([]) (:logs cleared)
-              assert= (Result :ok 50)
-                get-in (:states updated) ([] :upload :data :progress)
+              assert= (Some 50)
+                match
+                  .get (:states updated) :upload
+                  (:some upload-sv)
+                    match upload-sv
+                      (Map upload-map)
+                        match (.get upload-map :data)
+                          (:some data-sv)
+                            match data-sv
+                              (Map data-map)
+                                match (.get data-map :progress)
+                                  (:some progress-sv)
+                                    match progress-sv
+                                      (Number n) (Some n)
+                                      _ None
+                                  _ None
+                              _ None
+                          _ None
+                      _ None
+                  _ None
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.schema
     'app.server $ %{} 'FileEntry
@@ -478,7 +492,7 @@
           :schema $ quote Trait
         'check-version! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn check-version! ()
-            hint-fn $ Fn (-> Unit) (:features :js-ffi) (:async)
+            fn-type $ Fn (-> Unit) (:features :js-ffi) (:async)
             let
                 pkg $ read-package-info
                 version $ .-version pkg
@@ -531,7 +545,7 @@
           :schema $ quote $ Fn String (-> Bool) (:features :js-ffi)
         'load-stats! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn load-stats! (xs)
-            hint-fn $ Fn (List String)
+            fn-type $ Fn (List String)
               -> $ List app.schema/FileInfo
               :features :js-ffi
               :async
@@ -571,10 +585,7 @@
                       println "|Open page on your phone and send file:" &newline address
                       qrcode-client .generate! address
                         js-object $ :small true
-                        fn (text)
-                          hint-fn $ Fn String $ -> Unit
-                          println text
-                          , &unit
+                        fn (text) (println text) &unit
                       , &unit
                   match (node/env-get |NO_VERSION_CHECK)
                     (:none) (check-version!)
@@ -609,7 +620,7 @@
           :schema $ quote $ Fn RequestHost node/NodeServerResponseHost (-> Tag) (:features :io :js-ffi)
         'on-file-indexed! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn on-file-indexed! (req res)
-            hint-fn $ Fn RequestHost node/NodeServerResponseHost
+            fn-type $ Fn RequestHost node/NodeServerResponseHost
               -> $ Map Tag HttpResponseField
               :features :io :js-ffi
               :async
@@ -639,7 +650,6 @@
                       respo.core/keyed->
                         {} $ :style $ {} (:padding "|24px 8px")
                         map sorted-files $ fn (file)
-                          hint-fn $ Fn app.schema/FileInfo $ -> respo.schema/ChildPair
                           respo.core/keyed-element file.:name $ div
                             {} $ :style $ .merge ui/row
                               {} $ :line-height |40px
@@ -689,7 +699,7 @@
                       on-upload! req res
                     (or (= req-url |/files) (= req-url |/files/))
                       fn (send!)
-                        hint-fn $ Fn
+                        fn-type $ Fn
                           Fn (Map Tag HttpResponseField) (-> Unit)
                           -> Unit
                           :features :js-ffi :io
@@ -710,7 +720,7 @@
             res .set-header |Access-Control-Allow-Methods |POST,GET,OPTIONS
             match (.-method req)
               |POST $ fn (send!)
-                hint-fn $ Fn
+                fn-type $ Fn
                   Fn (Map Tag HttpResponseField) (-> Unit)
                   -> Unit
                   :features :js-ffi
@@ -739,7 +749,7 @@
                                     fs/rename filepath
                                       node/path-join (node/cwd) filename
                                       fn (rename-error)
-                                        hint-fn $ Fn (JsNullish JsObject) (-> Unit) (:features :js-ffi)
+                                        fn-type $ Fn (JsNullish JsObject) (-> Unit) (:features :js-ffi)
                                         if (js-nullish? rename-error)
                                           send! $ {} (:code 200)
                                             :headers $ {}
