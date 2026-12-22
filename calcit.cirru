@@ -3,52 +3,45 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {}
-    :default $ {} (:description |) (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    :default $ {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
       :modules $ [] |respo.calcit/ |respo-ui.calcit/ |respo-markdown.calcit/ |reel.calcit/ |skir/ |js-ffi/
       :type-slots $ {} $ :dispatch-op 'app.schema/Op
-    :server $ {} (:description |) (:init-fn 'app.server/main!) (:mode :js) (:reload-fn 'app.server/reload!) (:target :node)
-      :feature-policy $ {}
+    :server $ {} (:init-fn 'app.server/main!) (:mode :js) (:reload-fn 'app.server/reload!) (:target :node)
       :modules $ [] |skir/ |respo.calcit/ |respo-ui.calcit/
       :type-slots $ {} $ :dispatch-op 'app.schema/Op
   :files $ {}
     'app.comp.container $ %{} 'FileEntry
       :defs $ {}
-        'EventHost $ %{} 'CodeEntry (:doc |)
+        'EventHost $ %{} 'CodeEntry
           :code $ quote $ deftrait EventHost (:target 'app.comp.container/InputTargetHost)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'FileArrayHost $ %{} 'CodeEntry (:doc |)
+        'FileArrayHost $ %{} 'CodeEntry
           :code $ quote $ deftrait FileArrayHost
             .for-each! $ Fn app.comp.container/FileArrayHost
               Fn app.comp.container/FileHost Number app.comp.container/FileArrayHost $ -> Unit
               -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :names $ {} $ :for-each! |forEach
           :schema $ quote Trait
-        'FileHost $ %{} 'CodeEntry (:doc |)
+        'FileHost $ %{} 'CodeEntry
           :code $ quote $ deftrait FileHost (:name 'String) (:size 'Number)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'FormDataHost $ %{} 'CodeEntry (:doc |)
+        'FormDataHost $ %{} 'CodeEntry
           :code $ quote $ deftrait FormDataHost
             .append! $ Fn app.comp.container/FormDataHost String app.comp.container/FileHost $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :names $ {} $ :append! |append
           :schema $ quote Trait
-        'InputTargetHost $ %{} 'CodeEntry (:doc |)
+        'InputTargetHost $ %{} 'CodeEntry
           :code $ quote $ deftrait InputTargetHost
             :files $ JsNullish JsObject
             :value 'String
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :writable $ #{} :value
           :schema $ quote Trait
-        'PromiseHost $ %{} 'CodeEntry (:doc |)
+        'PromiseHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PromiseHost
             .then! $ Fn app.comp.container/PromiseHost
               Fn JsObject $ -> Unit
@@ -56,17 +49,15 @@
             .catch! $ Fn app.comp.container/PromiseHost
               Fn JsObject $ -> Unit
               -> app.comp.container/PromiseHost
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :names $ {} (:catch! |catch) (:then! |then)
           :schema $ quote Trait
-        'UploadProgressHost $ %{} 'CodeEntry (:doc |)
+        'UploadProgressHost $ %{} 'CodeEntry
           :code $ quote $ deftrait UploadProgressHost (:loaded 'Number)
             :total $ JsNullish Number
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'comp-container $ %{} 'CodeEntry (:doc |)
+        'comp-container $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-container (reel on-control)
             let
                 store $ :store reel
@@ -120,12 +111,11 @@
                     {} $ :width |100%
                     , on-control
                   , None
-          :examples $ []
           :schema $ quote $ Fn (reel.typed/State schema/Op schema/Store)
             Fn reel.typed/Control $ -> Unit
             -> respo.schema/Component
             :features :io :js-ffi :state
-        'on-file-selected! $ %{} 'CodeEntry (:doc |)
+        'on-file-selected! $ %{} 'CodeEntry
           :code $ quote $ defn on-file-selected! (e d!)
             let
                 event $ js-cast (:event e) 'app.comp.container/EventHost
@@ -174,53 +164,47 @@
                           d! $ schema/Op :log $ str error
                 , &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn respo.schema/RespoEvent
             Fn schema/Op $ -> Unit
             -> Unit
             :features :io :js-ffi
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.container
-          :require
-            respo-ui.core :refer $ hsl
-            respo-ui.core :as ui
-            respo.core :refer $ defcomp <> div button textarea input span a
-            respo.comp.space :refer $ space-x space-y
-            respo-md.comp.md :refer $ comp-md
-            app.config :refer $ dev?
-            |axios :default axios
-            app.util :refer $ format-percent
-            reel.comp.reel :refer $ comp-controlled-reel
-            js-ffi.browser :as browser
-            app.schema :as schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.container $ :require
+          respo-ui.core :refer $ hsl
+          respo-ui.core :as ui
+          respo.core :refer $ defcomp <> div button textarea input span a
+          respo.comp.space :refer $ space-x space-y
+          respo-md.comp.md :refer $ comp-md
+          app.config :refer $ dev?
+          |axios :default axios
+          app.util :refer $ format-percent
+          reel.comp.reel :refer $ comp-controlled-reel
+          js-ffi.browser :as browser
+          app.schema :as schema
     'app.config $ %{} 'FileEntry
       :defs $ {}
-        'dev? $ %{} 'CodeEntry (:doc |)
+        'dev? $ %{} 'CodeEntry
           :code $ quote $ def dev?
             = |env $ .unwrap-or (get-env |mode) |release
-          :examples $ []
           :schema $ quote Bool
-        'site $ %{} 'CodeEntry (:doc |)
+        'site $ %{} 'CodeEntry
           :code $ quote $ def site
             {} (:storage |file-sucker) (:dev-ui |http://localhost:8100/main.css) (:release-ui |http://cdn.tiye.me/favored-fonts/main.css) (:cdn-url |http://cdn.tiye.me/file-sucker/) (:title "|File Sucker") (:icon |http://cdn.tiye.me/logo/mvc-works.png)
-          :examples $ []
           :schema $ quote $ Map Tag String
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.config
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.config
     'app.main $ %{} 'FileEntry
       :defs $ {}
-        '*reel $ %{} 'CodeEntry (:doc |)
+        '*reel $ %{} 'CodeEntry
           :code $ quote $ defref *reel (typed/new-reel schema/store)
-          :examples $ []
           :schema $ quote $ Ref (typed/State schema/Op schema/Store)
-        'dispatch! $ %{} 'CodeEntry (:doc |)
+        'dispatch! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch! (op)
             reset! *reel $ typed/record-op updater @*reel op (generate-id!)
               :timestamp $ shared/date-now-snapshot
             render-app!
-          :examples $ []
           :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :state)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             when config/dev? $ calcit.js/load-console-formatter!
             render-app!
@@ -231,27 +215,23 @@
               , 60000
             println "|App started."
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'mount-target $ %{} 'CodeEntry (:doc |)
+        'mount-target $ %{} 'CodeEntry
           :code $ quote $ defn mount-target ()
             .unwrap $ dom/query-selector |.app
-          :examples $ []
           :schema $ quote $ Fn (-> respo.dom/DomElement) (:features :js-ffi)
-        'on-control! $ %{} 'CodeEntry (:doc |)
+        'on-control! $ %{} 'CodeEntry
           :code $ quote $ defn on-control! (control)
             reset! *reel $ typed/apply-control updater @*reel control
             render-app!
-          :examples $ []
           :schema $ quote $ Fn typed/Control (-> Unit) (:features :io :state)
-        'persist-storage! $ %{} 'CodeEntry (:doc |)
+        'persist-storage! $ %{} 'CodeEntry
           :code $ quote $ defn persist-storage! ()
             browser/storage-set!
               .unwrap-or (get config/site :storage) |file-sucker
               format-cirru-edn $ :store @*reel
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi :state)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors)
               do (clear-cache!)
@@ -262,58 +242,50 @@
               (js-cast hud! (Fn String JsObject (-> Unit)))
                 , |error build-errors
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'render-app! $ %{} 'CodeEntry (:doc |)
+        'render-app! $ %{} 'CodeEntry
           :code $ quote $ defn render-app! ()
             render! (mount-target)
               comp-container @*reel $ fn (op) (on-control! op)
               fn (op) (dispatch! op)
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require
-            respo.core :refer $ render! clear-cache!
-            app.comp.container :refer $ comp-container
-            app.updater :refer $ updater
-            app.schema :as schema
-            reel.util :refer $ listen-devtools!
-            app.config :as config
-            |./calcit.build-errors :default build-errors
-            |bottom-tip :default hud!
-            reel.typed :as typed
-            respo.ffi.browser :as dom
-            js-ffi.browser :as browser
-            js-ffi.shared :as shared
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require
+          respo.core :refer $ render! clear-cache!
+          app.comp.container :refer $ comp-container
+          app.updater :refer $ updater
+          app.schema :as schema
+          reel.util :refer $ listen-devtools!
+          app.config :as config
+          |./calcit.build-errors :default build-errors
+          |bottom-tip :default hud!
+          reel.typed :as typed
+          respo.ffi.browser :as dom
+          js-ffi.browser :as browser
+          js-ffi.shared :as shared
     'app.schema $ %{} 'FileEntry
       :defs $ {}
-        'FileInfo $ %{} 'CodeEntry (:doc |)
+        'FileInfo $ %{} 'CodeEntry
           :code $ quote $ defstruct FileInfo (:name String) (:size Number) (:created-time Number)
-          :examples $ []
           :schema $ quote StructDef
-        'Op $ %{} 'CodeEntry (:doc |)
+        'Op $ %{} 'CodeEntry
           :code $ quote $ defenum Op
             :states (List respo.schema/CoordKey) StateValue
             :log String
             :clear-logs
             :hydrate-storage Store
-          :examples $ []
           :schema $ quote EnumDef
-        'StateValue $ %{} 'CodeEntry (:doc |)
+        'StateValue $ %{} 'CodeEntry
           :code $ quote $ defunion StateValue Bool Number String Tag (List StateValue) (Map respo.schema/CoordKey StateValue)
-          :examples $ []
           :schema $ quote UnionDef
-        'Store $ %{} 'CodeEntry (:doc |)
+        'Store $ %{} 'CodeEntry
           :code $ quote $ defstruct Store
             :states $ Map respo.schema/CoordKey StateValue
             :logs $ List String
-          :examples $ []
           :schema $ quote StructDef
-        'store $ %{} 'CodeEntry (:doc |)
+        'store $ %{} 'CodeEntry
           :code $ quote $ def store
             Store :states ({}) :logs $ []
-          :examples $ []
           :schema $ quote Store
           :tests $ [] $ %{} 'TestEntry (:name |operation-contracts)
             :code $ quote $ let
@@ -345,63 +317,55 @@
                           _ None
                       _ None
                   _ None
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.schema
     'app.server $ %{} 'FileEntry
       :defs $ {}
-        'AddressArrayHost $ %{} 'CodeEntry (:doc |)
+        'AddressArrayHost $ %{} 'CodeEntry
           :code $ quote $ deftrait AddressArrayHost
             .for-each! $ Fn app.server/AddressArrayHost
               Fn String Number app.server/AddressArrayHost $ -> Unit
               -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
             :names $ {} $ :for-each! |forEach
           :schema $ quote Trait
-        'ChalkHost $ %{} 'CodeEntry (:doc |)
+        'ChalkHost $ %{} 'CodeEntry
           :code $ quote $ deftrait ChalkHost
             .yellow! $ Fn app.server/ChalkHost String $ -> String
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
             :names $ {} $ :yellow! |yellow
           :schema $ quote Trait
-        'DayjsHost $ %{} 'CodeEntry (:doc |)
+        'DayjsHost $ %{} 'CodeEntry
           :code $ quote $ deftrait DayjsHost
             .format! $ Fn app.server/DayjsHost String $ -> String
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
             :names $ {} $ :format! |format
           :schema $ quote Trait
-        'FileIndexItem $ %{} 'CodeEntry (:doc |)
+        'FileIndexItem $ %{} 'CodeEntry
           :code $ quote $ defunion FileIndexItem String respo.schema/Element
-          :examples $ []
           :schema $ quote UnionDef
-        'FileIndexPromiseHost $ %{} 'CodeEntry (:doc |)
+        'FileIndexPromiseHost $ %{} 'CodeEntry
           :code $ quote $ deftrait FileIndexPromiseHost
             .then! $ Fn app.server/FileIndexPromiseHost
               Fn (Map Tag HttpResponseField) (-> Unit)
               -> app.server/FileIndexPromiseHost
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
             :names $ {} $ :then! |then
           :schema $ quote Trait
-        'FilesHost $ %{} 'CodeEntry (:doc |)
+        'FilesHost $ %{} 'CodeEntry
           :code $ quote $ deftrait FilesHost
             :file $ JsNullish app.server/UploadedFilesHost
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
           :schema $ quote Trait
-        'FsStatHost $ %{} 'CodeEntry (:doc |)
+        'FsStatHost $ %{} 'CodeEntry
           :code $ quote $ deftrait FsStatHost (:size 'Number) (:ctime-ms 'Number)
             .is-file? $ Fn app.server/FsStatHost $ -> Bool
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
             :names $ {} (:ctime-ms |ctimeMs) (:is-file? |isFile)
           :schema $ quote Trait
-        'HeadersHost $ %{} 'CodeEntry (:doc |)
+        'HeadersHost $ %{} 'CodeEntry
           :code $ quote $ deftrait HeadersHost
             :origin $ JsNullish String
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
           :schema $ quote Trait
         'HttpResponse $ %{} 'CodeEntry
@@ -411,86 +375,73 @@
               Fn (Map Tag HttpResponseField) (-> Unit)
               -> Unit
               :features :js-ffi :io
-          :examples $ []
           :schema $ quote UnionDef
-        'HttpResponseField $ %{} 'CodeEntry (:doc |)
+        'HttpResponseField $ %{} 'CodeEntry
           :code $ quote $ defunion HttpResponseField Number String (Map String String)
-          :examples $ []
           :schema $ quote UnionDef
-        'IncomingFormHost $ %{} 'CodeEntry (:doc |)
+        'IncomingFormHost $ %{} 'CodeEntry
           :code $ quote $ deftrait IncomingFormHost
             .parse! $ Fn app.server/IncomingFormHost app.server/RequestHost
               Fn (JsNullish JsObject) JsObject app.server/FilesHost $ -> Unit
               -> JsObject
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
             :names $ {} $ :parse! |parse
           :schema $ quote Trait
-        'PackageHost $ %{} 'CodeEntry (:doc |)
+        'PackageHost $ %{} 'CodeEntry
           :code $ quote $ deftrait PackageHost (:name 'String) (:version 'String)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
           :schema $ quote Trait
-        'ProcessEnvHost $ %{} 'CodeEntry (:doc |)
+        'ProcessEnvHost $ %{} 'CodeEntry
           :code $ quote $ deftrait ProcessEnvHost (:pwd 'String)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
             :names $ {} $ :pwd |PWD
           :schema $ quote Trait
-        'QrcodeHost $ %{} 'CodeEntry (:doc |)
+        'QrcodeHost $ %{} 'CodeEntry
           :code $ quote $ deftrait QrcodeHost
             .generate! $ Fn app.server/QrcodeHost String JsObject
               Fn String $ -> Unit
               -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
             :names $ {} $ :generate! |generate
           :schema $ quote Trait
-        'RequestHost $ %{} 'CodeEntry (:doc |)
+        'RequestHost $ %{} 'CodeEntry
           :code $ quote $ deftrait RequestHost (:headers 'app.server/HeadersHost) (:method 'String) (:url 'String)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
             :writable $ #{} :url
           :schema $ quote Trait
         'RouteResult $ %{} 'CodeEntry
           :doc "|An immediate response, deferred response, or completed Node response effect."
           :code $ quote $ defunion RouteResult HttpResponse Tag
-          :examples $ []
           :schema $ quote UnionDef
-        'StatsArrayHost $ %{} 'CodeEntry (:doc |)
+        'StatsArrayHost $ %{} 'CodeEntry
           :code $ quote $ deftrait StatsArrayHost
             .at $ Fn app.server/StatsArrayHost Number $ -> app.server/FsStatHost
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
           :schema $ quote Trait
-        'TaskArrayHost $ %{} 'CodeEntry (:doc |)
+        'TaskArrayHost $ %{} 'CodeEntry
           :code $ quote $ deftrait TaskArrayHost
             .push! $ Fn app.server/TaskArrayHost JsObject $ -> Number
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
             :names $ {} $ :push! |push
           :schema $ quote Trait
-        'UploadedFileHost $ %{} 'CodeEntry (:doc |)
+        'UploadedFileHost $ %{} 'CodeEntry
           :code $ quote $ deftrait UploadedFileHost
             :original-filename $ JsNullish String
             :filepath 'String
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
           :schema $ quote Trait
-        'UploadedFilesHost $ %{} 'CodeEntry (:doc |)
+        'UploadedFilesHost $ %{} 'CodeEntry
           :code $ quote $ deftrait UploadedFilesHost
             .at $ Fn app.server/UploadedFilesHost Number $ -> (JsNullish app.server/UploadedFileHost)
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
           :schema $ quote Trait
-        'UrlModuleHost $ %{} 'CodeEntry (:doc |)
+        'UrlModuleHost $ %{} 'CodeEntry
           :code $ quote $ deftrait UrlModuleHost
             .file-url-to-path! $ Fn app.server/UrlModuleHost JsObject $ -> String
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
             :names $ {} $ :file-url-to-path! |fileURLToPath
           :schema $ quote Trait
-        'check-version! $ %{} 'CodeEntry (:doc |)
+        'check-version! $ %{} 'CodeEntry
           :code $ quote $ defn check-version! ()
             fn-type $ Fn (-> Unit) (:features :js-ffi) (:async)
             let
@@ -506,27 +457,24 @@
               if (= npm-version version) (println "|Running latest version" version)
                 println $ yellow-text $ str "|New version " npm-version "| available, current one is " version "| . Please upgrade!" "|\n\nyarn global add file-sucker\n"
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi) (:async)
-        'dirname $ %{} 'CodeEntry (:doc |)
+        'dirname $ %{} 'CodeEntry
           :code $ quote $ defn dirname ()
             let
                 url-module $ js-cast url app.server/UrlModuleHost
               node/path-dirname $ url-module .file-url-to-path! $ calcit.js/new js/URL | js/import.meta.url
-          :examples $ []
           :schema $ quote $ Fn (-> String) (:features :js-ffi)
-        'first-uploaded-file $ %{} 'CodeEntry (:doc |)
+        'first-uploaded-file $ %{} 'CodeEntry
           :code $ quote $ defn first-uploaded-file (files)
             match
               js-nullish->option $ .-file files
               (:none) None
               (:some items)
                 js-nullish->option $ items .at 0
-          :examples $ []
           :schema $ quote $ Fn FilesHost
             -> $ Option UploadedFileHost
             :features :js-ffi
-        'format-created-time $ %{} 'CodeEntry (:doc |)
+        'format-created-time $ %{} 'CodeEntry
           :code $ quote $ defn format-created-time (timestamp)
             let
                 value $ js-cast
@@ -534,16 +482,14 @@
                     , timestamp
                   , app.server/DayjsHost
               value .format! "|MM-DD HH:mm"
-          :examples $ []
           :schema $ quote $ Fn Number (-> String) (:features :js-ffi)
-        'is-file-path? $ %{} 'CodeEntry (:doc |)
+        'is-file-path? $ %{} 'CodeEntry
           :code $ quote $ defn is-file-path? (filename)
             let
                 stat $ js-cast (fs/lstatSync filename) app.server/FsStatHost
               stat .is-file?
-          :examples $ []
           :schema $ quote $ Fn String (-> Bool) (:features :js-ffi)
-        'load-stats! $ %{} 'CodeEntry (:doc |)
+        'load-stats! $ %{} 'CodeEntry
           :code $ quote $ defn load-stats! (xs)
             fn-type $ Fn (List String)
               -> $ List app.schema/FileInfo
@@ -561,12 +507,11 @@
                   let
                       stat $ .at stats idx
                     app.schema/FileInfo :name name :size (.-size stat) :created-time $ .-ctime-ms stat
-          :examples $ []
           :schema $ quote $ Fn (List String)
             -> $ List app.schema/FileInfo
             :features :js-ffi
             :async
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             let
                 port $ decode-map-as
@@ -593,32 +538,28 @@
                       if (= value |false) (check-version!) (println "|[INFO] skipped version checking.")
                   , &unit
               , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'make-task-array $ %{} 'CodeEntry (:doc |)
+        'make-task-array $ %{} 'CodeEntry
           :code $ quote $ defn make-task-array ()
             js-cast (calcit.js/js-array) app.server/TaskArrayHost
-          :examples $ []
           :schema $ quote $ Fn (-> TaskArrayHost) (:features :js-ffi)
-        'new-upload-form $ %{} 'CodeEntry (:doc |)
+        'new-upload-form $ %{} 'CodeEntry
           :code $ quote $ defn new-upload-form (size-limit)
             formidable $ js-object (:maxFieldsSize size-limit) (:maxFileSize size-limit) (:maxTotalFileSize size-limit) (:maxFiles 1)
-          :examples $ []
           :ffi $ {} (:backend :js) (:target :node)
             :js $ {}
               :inline "|(sizeLimit) => formidable.default({ maxFieldsSize: sizeLimit, maxFileSize: sizeLimit, maxTotalFileSize: sizeLimit, maxFiles: 1 })"
               :modules $ {} $ :formidable |formidable
           :schema $ quote $ Fn Number (-> JsObject) (:features :js-ffi)
-        'on-download! $ %{} 'CodeEntry (:doc |)
+        'on-download! $ %{} 'CodeEntry
           :code $ quote $ defn on-download! (req res)
             calcit.js/set! (.-url req)
               &str:replace (.-url req) |/files/ |/
             println |url $ .-url req
             serve-files! req res
             , :effect
-          :examples $ []
           :schema $ quote $ Fn RequestHost node/NodeServerResponseHost (-> Tag) (:features :io :js-ffi)
-        'on-file-indexed! $ %{} 'CodeEntry (:doc |)
+        'on-file-indexed! $ %{} 'CodeEntry
           :code $ quote $ defn on-file-indexed! (req res)
             fn-type $ Fn RequestHost node/NodeServerResponseHost
               -> $ Map Tag HttpResponseField
@@ -674,16 +615,14 @@
                   :headers $ {} $ |Content-Type |text/html
                   :body result
                 Map Tag HttpResponseField
-          :examples $ []
           :schema $ quote $ Fn RequestHost node/NodeServerResponseHost
             -> $ Map Tag HttpResponseField
             :features :io :js-ffi
             :async
-        'on-page! $ %{} 'CodeEntry (:doc |)
+        'on-page! $ %{} 'CodeEntry
           :code $ quote $ defn on-page! (req res) (serve req res) :effect
-          :examples $ []
           :schema $ quote $ Fn RequestHost node/NodeServerResponseHost (-> Tag) (:features :js-ffi)
-        'on-request! $ %{} 'CodeEntry (:doc |)
+        'on-request! $ %{} 'CodeEntry
           :code $ quote $ defn on-request! (req-edn res)
             match (:original-request req-edn)
               (:none)
@@ -709,9 +648,8 @@
                           , &unit
                     (starts-with? req-url |/files/) (on-download! req res)
                     true $ on-page! req res
-          :examples $ []
           :schema $ quote $ Fn skir.schema/Request node/NodeServerResponseHost (-> RouteResult) (:features :io :js-ffi)
-        'on-upload! $ %{} 'CodeEntry (:doc |)
+        'on-upload! $ %{} 'CodeEntry
           :code $ quote $ defn on-upload! (req res)
             match
               js-nullish->option $ .-origin $ .-headers req
@@ -762,58 +700,50 @@
               |GET $ {} (:code 200) (:body "|use POST")
               |OPTIONS $ {} (:code 200) (:body |ok)
               _ $ {} (:code 404) (:body "|method not supported")
-          :examples $ []
           :schema $ quote $ Fn RequestHost node/NodeServerResponseHost (-> HttpResponse) (:features :io :js-ffi)
-        'read-file-names $ %{} 'CodeEntry (:doc |)
+        'read-file-names $ %{} 'CodeEntry
           :code $ quote $ defn read-file-names () (node/read-dir! |.)
-          :examples $ []
           :schema $ quote $ Fn
             -> $ List String
             :features :js-ffi
-        'read-package-info $ %{} 'CodeEntry (:doc |)
+        'read-package-info $ %{} 'CodeEntry
           :code $ quote $ defn read-package-info ()
             js-cast
               js/JSON.parse $ node/read-text! $ node/path-join (dirname) |../package.json
               , 'app.server/PackageHost
-          :examples $ []
           :schema $ quote $ Fn (-> PackageHost) (:features :js-ffi)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () (println |reloaded!) &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi)
-        'serve $ %{} 'CodeEntry (:doc |)
+        'serve $ %{} 'CodeEntry
           :code $ quote $ defn serve (req res) (static/servePage req res) &unit
-          :examples $ []
           :schema $ quote $ Fn RequestHost node/NodeServerResponseHost (-> Unit) (:features :js-ffi)
-        'serve-files! $ %{} 'CodeEntry (:doc |)
+        'serve-files! $ %{} 'CodeEntry
           :code $ quote $ defn serve-files! (req res) (static/serveFiles req res) &unit
-          :examples $ []
           :schema $ quote $ Fn RequestHost node/NodeServerResponseHost (-> Unit) (:features :js-ffi)
-        'yellow-text $ %{} 'CodeEntry (:doc |)
+        'yellow-text $ %{} 'CodeEntry
           :code $ quote $ defn yellow-text (text)
             let
                 chalk-client $ js-cast chalk app.server/ChalkHost
               chalk-client .yellow! text
-          :examples $ []
           :schema $ quote $ Fn String (-> String) (:features :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.server
-          :require (|formidable :default formidable) (|fs :as fs) (|qrcode-terminal :default qrcode) (|dayjs :default dayjs) (|prettysize :default prettysize) (|latest-version :default latest-version) (|chalk :default chalk)
-            respo.render.html :refer $ make-string
-            respo.core :refer $ div html head body <> span a style link create-element
-            respo.comp.space :refer $ comp-space
-            respo-ui.core :as ui
-            respo-ui.core :refer $ hsl
-            skir.core :as skir
-            respo.comp.space :refer $ space-x space-y
-            |../entry/address.mjs :refer $ addresses
-            |url :default url
-            js-ffi.node :as node
-            |../entry/static.mjs :as static
-            |node:fs/promises :as fs-promises
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.server $ :require (|formidable :default formidable) (|fs :as fs) (|qrcode-terminal :default qrcode) (|dayjs :default dayjs) (|prettysize :default prettysize) (|latest-version :default latest-version) (|chalk :default chalk)
+          respo.render.html :refer $ make-string
+          respo.core :refer $ div html head body <> span a style link create-element
+          respo.comp.space :refer $ comp-space
+          respo-ui.core :as ui
+          respo-ui.core :refer $ hsl
+          skir.core :as skir
+          respo.comp.space :refer $ space-x space-y
+          |../entry/address.mjs :refer $ addresses
+          |url :default url
+          js-ffi.node :as node
+          |../entry/static.mjs :as static
+          |node:fs/promises :as fs-promises
     'app.updater $ %{} 'FileEntry
       :defs $ {} $ 'updater
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defn updater (store op op-id op-time)
             match op
               (:states cursor s)
@@ -825,21 +755,19 @@
                 assoc store :logs $ prepend (:logs store) data
               (:clear-logs)
                 assoc store :logs $ []
-          :examples $ []
           :schema $ quote $ Fn app.schema/Store app.schema/Op String Number (-> app.schema/Store)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.updater
-          :require $ respo.cursor :refer $ update-states
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.updater $ :require
+          respo.cursor :refer $ update-states
     'app.util $ %{} 'FileEntry
       :defs $ {} $ 'format-percent
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defn format-percent (part total)
             str
               .!toFixed
                 * 100 $ / part total
                 , 1
               , |%
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> String) (:features :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.util
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.util
