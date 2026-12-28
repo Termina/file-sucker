@@ -34,9 +34,11 @@
     "vite": "8.3.3"
   },
   "dependencies": {
-    "@calcit/procs": "0.76.0",
+    "@calcit/procs": "0.80.7",
     "chalk": "^5.2.0",
-    "dayjs": "^1.11.7",
+    "cirru-color": "^0.2.4",
+    "copy-text-to-clipboard": "^3.2.2",
+    "dayjs": "^1.11.13",
     "finalhandler": "^1.2.0",
     "formidable": "^3.5.4",
     "latest-version": "^7.0.0",
